@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#151313" />
+    <meta name="description" content="La Carne es Débil, de Brady Moncada. Libro digital interactivo." />
+    <title>La Carne es Débil — Brady Moncada</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-theme="dark" data-text-size="1">
+    <div class="grain" aria-hidden="true"></div>
+    <header class="topbar">
+      <button class="wordmark" id="homeBtn" type="button" aria-label="Volver a la portada"><span>L/C</span><em>La Carne es Débil</em></button>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="shareBtn" type="button" title="Compartir" aria-label="Compartir libro">↗</button>
+        <button class="icon-btn" id="themeBtn" type="button" title="Cambiar tema" aria-label="Cambiar tema">◐</button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="sidePanel"><span></span><span></span></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="cover-view page-view active" id="coverView" aria-labelledby="bookTitle">
+        <div class="cover-layout">
+          <div class="cover-frame"><img src="/cover.png" alt="Portada de La Carne es Débil: rostro en blanco y negro con una lágrima" /></div>
+          <div class="cover-copy">
+            <p class="eyebrow">EDICIÓN DIGITAL INTERACTIVA <span>·</span> 2026</p>
+            <h1 id="bookTitle">La Carne<br /><i>es Débil</i></h1>
+            <p class="cover-lede">Una reflexión sobre el alma, el cuerpo, la conciencia y la lucha que ocurre dentro de cada ser humano.</p>
+            <div class="author-lockup"><span>POR</span><strong>Brady Moncada</strong></div>
+            <div class="cover-actions">
+              <button class="primary-btn" id="continueBtn" type="button">Comenzar lectura <span>→</span></button>
+              <button class="text-btn" id="indexBtn" type="button">Abrir índice <span>⌄</span></button>
+            </div>
+            <p class="cover-note">No ficción · Opinión<br />Para todo público</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="reading-view page-view" id="readingView" aria-live="polite" hidden>
+        <div class="reading-shell">
+          <aside class="reading-rail">
+            <button class="back-index" id="backIndexBtn" type="button">← <span>Índice</span></button>
+            <div class="rail-rule"></div>
+            <p class="rail-label">LEYENDO</p>
+            <p class="rail-current" id="railCurrent">—</p>
+            <div class="progress-wrap"><div class="progress-track"><div id="progressBar"></div></div><span id="progressLabel">0%</span></div>
+            <div class="rail-bottom"><span>Brady Moncada</span><span>LC / 01</span></div>
+          </aside>
+          <article class="reader" id="reader">
+            <div class="reader-heading">
+              <p class="section-kicker" id="sectionKicker">PARTE 01</p>
+              <h2 id="sectionTitle">La Verdad del Alma</h2>
+              <p class="section-intro" id="sectionIntro"></p>
+            </div>
+            <div class="body-copy" id="bodyCopy"></div>
+            <div class="reader-end">
+              <div class="end-mark">✦</div>
+              <p>Fin de esta sección</p>
+            </div>
+          </article>
+        </div>
+        <div class="reader-nav">
+          <button id="prevBtn" type="button">← <span>Anterior</span></button>
+          <span id="readerCount">01 / 10</span>
+          <button id="nextBtn" type="button"><span>Siguiente</span> →</button>
+        </div>
+      </section>
+
+      <section class="index-view page-view" id="indexView" hidden aria-labelledby="indexTitle">
+        <div class="index-shell">
+          <div class="index-heading"><p class="eyebrow">LA OBRA</p><h2 id="indexTitle">Índice de lectura</h2><p>Diez estaciones para recorrer la relación entre el alma, la carne y la conciencia.</p></div>
+          <div class="index-list" id="indexList"></div>
+          <div class="index-meta"><span>4.676 palabras</span><span>·</span><span>No ficción / Opinión</span></div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="side-panel" id="sidePanel" aria-hidden="true">
+      <div class="panel-inner">
+        <div class="panel-top"><span class="panel-label">HERRAMIENTAS DE LECTURA</span><button id="closePanelBtn" type="button" aria-label="Cerrar panel">×</button></div>
+        <div class="panel-section"><p class="control-label">TEMA</p><div class="segmented" role="group" aria-label="Tema"><button data-theme-choice="dark" class="selected">Oscuro</button><button data-theme-choice="light">Claro</button><button data-theme-choice="contrast">Contraste</button></div></div>
+        <div class="panel-section"><p class="control-label">TAMAÑO DEL TEXTO</p><div class="text-controls"><button id="decreaseText" type="button">A−</button><span id="textSizeLabel">100%</span><button id="increaseText" type="button">A+</button><button id="resetText" type="button">Restablecer</button></div></div>
+        <div class="panel-section share-section"><p class="control-label">COMPARTIR</p><button class="panel-action" id="panelShareBtn" type="button">Compartir el libro <span>↗</span></button><button class="panel-action" id="copyLinkBtn" type="button">Copiar enlace <span>⧉</span></button><span class="copy-feedback" id="copyFeedback" role="status"></span></div>
+        <div class="panel-section download-section"><p class="control-label">EXPORTAR Y DESCARGAR</p><p class="download-note">Conserva esta edición en el formato que prefieras.</p><div class="download-list"><a href="/downloads/la-carne-es-debil.docx" download><span>Microsoft Word</span><small>.docx</small><b>↓</b></a><a href="/downloads/la-carne-es-debil.pdf" download><span>Documento PDF</span><small>.pdf</small><b>↓</b></a><a href="/downloads/la-carne-es-debil.epub" download><span>Libro electrónico</span><small>.epub</small><b>↓</b></a><a href="/downloads/la-carne-es-debil.html" download><span>Página web</span><small>.html</small><b>↓</b></a><a href="/downloads/la-carne-es-debil.txt" download><span>Archivo de texto</span><small>.txt</small><b>↓</b></a></div></div>
+        <div class="panel-footer"><span>LC</span><p>La última posición se guarda automáticamente en este dispositivo.</p></div>
+      </div>
+    </aside>
+    <div class="panel-backdrop" id="panelBackdrop"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/content.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
