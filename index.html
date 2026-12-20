@@ -16,8 +16,8 @@
     <header class="topbar">
       <button class="wordmark" id="homeBtn" type="button" aria-label="Volver a la portada"><span>L/C</span><em>La Carne es Débil</em></button>
       <div class="topbar-actions">
-        <button class="icon-btn" id="shareBtn" type="button" title="Compartir" aria-label="Compartir libro">↗</button>
-        <button class="icon-btn" id="themeBtn" type="button" title="Cambiar tema" aria-label="Cambiar tema">◐</button>
+        <button class="icon-btn" id="shareBtn" type="button" title="Compartir" aria-label="Compartir libro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m0 0L7 8m5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
+        <button class="icon-btn" id="themeBtn" type="button" title="Cambiar tema" aria-label="Cambiar tema"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5a8.8 8.8 0 1 0 12 12Z"/></svg></button>
         <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="sidePanel"><span></span><span></span></button>
       </div>
     </header>
@@ -43,7 +43,7 @@
       <section class="reading-view page-view" id="readingView" aria-live="polite" hidden>
         <div class="reading-shell">
           <aside class="reading-rail">
-            <button class="back-index" id="backIndexBtn" type="button">← <span>Índice</span></button>
+            <button class="back-index" id="backIndexBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Volver al índice</span></button>
             <div class="rail-rule"></div>
             <p class="rail-label">LEYENDO</p>
             <p class="rail-current" id="railCurrent">—</p>
@@ -64,9 +64,9 @@
           </article>
         </div>
         <div class="reader-nav">
-          <button id="prevBtn" type="button" aria-label="Ir al capítulo anterior">← <span>Capítulo anterior</span></button>
+          <button id="prevBtn" type="button" aria-label="Ir al capítulo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Capítulo anterior</span></button>
           <span id="readerCount">01 / 10</span>
-          <button id="nextBtn" type="button" aria-label="Ir al siguiente capítulo"><span>Siguiente capítulo</span> →</button>
+          <button id="nextBtn" type="button" aria-label="Ir al siguiente capítulo"><span>Siguiente capítulo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
         </div>
       </section>
 
@@ -81,7 +81,7 @@
 
     <aside class="side-panel" id="sidePanel" aria-hidden="true">
       <div class="panel-inner">
-        <div class="panel-top"><span class="panel-label">HERRAMIENTAS DE LECTURA</span><button id="closePanelBtn" type="button" aria-label="Cerrar panel">×</button></div>
+        <div class="panel-top"><span class="panel-label">HERRAMIENTAS DE LECTURA</span><button id="closePanelBtn" type="button" aria-label="Cerrar panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
         <div class="panel-section"><p class="control-label">TEMA</p><div class="segmented" role="group" aria-label="Tema"><button data-theme-choice="dark" class="selected">Oscuro</button><button data-theme-choice="light">Claro</button><button data-theme-choice="contrast">Contraste</button></div></div>
         <div class="panel-section"><p class="control-label">TAMAÑO DEL TEXTO</p><div class="text-controls"><button id="decreaseText" type="button">A−</button><span id="textSizeLabel">100%</span><button id="increaseText" type="button">A+</button><button id="resetText" type="button">Restablecer</button></div></div>
         <div class="panel-section share-section"><p class="control-label">COMPARTIR</p><button class="panel-action" id="panelShareBtn" type="button">Compartir el libro <span>↗</span></button><button class="panel-action" id="copyLinkBtn" type="button">Copiar enlace <span>⧉</span></button><span class="copy-feedback" id="copyFeedback" role="status"></span></div>
